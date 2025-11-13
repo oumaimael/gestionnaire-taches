@@ -3,6 +3,7 @@
             --primary-dark: #3a56d4;
             --secondary: #7209b7;
             --success: #4cc9f0;
+            --warning: #ff9e00;
             --danger: #f72585;
             --light: #f8f9fa;
             --dark: #212529;
@@ -117,6 +118,16 @@
             transform: translateY(-2px);
         }
 
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+
         .status {
             padding: 15px;
             text-align: center;
@@ -139,6 +150,32 @@
 
         .status.loading {
             color: var(--primary);
+        }
+
+        .filters-container {
+            padding: 15px 20px;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: var(--light);
+            color: var(--dark);
+            border: 1px solid #ddd;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
         }
 
         .search-container {
@@ -225,6 +262,11 @@
             background-color: #f8fff9;
         }
 
+        li.in-progress {
+            border-left-color: var(--warning);
+            background-color: #fff9f0;
+        }
+
         .task-checkbox {
             width: 20px;
             height: 20px;
@@ -239,6 +281,29 @@
         .done .task-text {
             text-decoration: line-through;
             color: var(--gray);
+        }
+
+        .task-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background-color: #e9ecef;
+            color: var(--gray);
+        }
+
+        .status-in-progress {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background-color: #d1ecf1;
+            color: #0c5460;
         }
 
         .task-actions {
@@ -363,7 +428,8 @@
         }
 
         .form-group input,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             width: 100%;
             padding: 12px 15px;
             border: 1px solid #ddd;
@@ -373,7 +439,8 @@
         }
 
         .form-group input:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group select:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
@@ -382,16 +449,6 @@
         .form-group textarea {
             min-height: 100px;
             resize: vertical;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .checkbox-group input {
-            width: auto;
         }
 
         .modal-footer {
@@ -410,6 +467,10 @@
             button {
                 width: 100%;
                 justify-content: center;
+            }
+            
+            .filters {
+                flex-direction: column;
             }
             
             .search-box {

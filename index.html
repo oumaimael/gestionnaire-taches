@@ -24,6 +24,23 @@
             </button>
         </div>
         
+        <div class="filters-container">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i> Toutes
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    <i class="fas fa-clock"></i> En attente
+                </button>
+                <button class="filter-btn" data-filter="in-progress">
+                    <i class="fas fa-spinner"></i> En cours
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <i class="fas fa-check"></i> Terminées
+                </button>
+            </div>
+        </div>
+        
         <div class="search-container">
             <div class="search-box">
                 <input type="text" id="search-input" placeholder="Rechercher une tâche...">
@@ -62,12 +79,12 @@
                 <div>Total</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" id="completed-tasks">0</div>
-                <div>Terminées</div>
+                <div class="stat-value" id="in-progress-tasks">0</div>
+                <div>En cours</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" id="pending-tasks">0</div>
-                <div>En attente</div>
+                <div class="stat-value" id="completed-tasks">0</div>
+                <div>Terminées</div>
             </div>
         </div>
     </div>
@@ -88,9 +105,13 @@
                     <label for="task-description">Description (optionnelle)</label>
                     <textarea id="task-description" placeholder="Entrez une description de la tâche"></textarea>
                 </div>
-                <div class="form-group checkbox-group">
-                    <input type="checkbox" id="task-completed">
-                    <label for="task-completed">Marquer comme terminée</label>
+                <div class="form-group">
+                    <label for="task-status">Statut</label>
+                    <select id="task-status">
+                        <option value="pending">En attente</option>
+                        <option value="in-progress">En cours</option>
+                        <option value="completed">Terminée</option>
+                    </select>
                 </div>
             </div>
             <div class="modal-footer">
@@ -116,9 +137,13 @@
                     <label for="edit-task-description">Description (optionnelle)</label>
                     <textarea id="edit-task-description" placeholder="Entrez une description de la tâche"></textarea>
                 </div>
-                <div class="form-group checkbox-group">
-                    <input type="checkbox" id="edit-task-completed">
-                    <label for="edit-task-completed">Marquer comme terminée</label>
+                <div class="form-group">
+                    <label for="edit-task-status">Statut</label>
+                    <select id="edit-task-status">
+                        <option value="pending">En attente</option>
+                        <option value="in-progress">En cours</option>
+                        <option value="completed">Terminée</option>
+                    </select>
                 </div>
             </div>
             <div class="modal-footer">
