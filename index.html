@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestionnaire Asynchrone</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestionnaire de Tâches Asynchrone</h1>
+            <p class="subtitle">Gérez vos tâches efficacement</p>
+        </header>
+        
+        <div class="controls">
+            <button id="load" class="btn-primary">
+                <i class="fas fa-download"></i> Charger les tâches
+            </button>
+            <button id="add" class="btn-secondary">
+                <i class="fas fa-plus"></i> Ajouter une tâche
+            </button>
+            <button id="clear" class="btn-danger">
+                <i class="fas fa-trash"></i> Effacer tout
+            </button>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Rechercher une tâche...">
+                <button id="search-btn" class="btn-primary">
+                    <i class="fas fa-search"></i> Rechercher
+                </button>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text">
+                <span>Progression</span>
+                <span id="progress-percent">0%</span>
+            </div>
+        </div>
+        
+        <div id="status" class="status">
+            Cliquez sur "Charger les tâches" pour commencer
+        </div>
+        
+        <div class="tasks-container">
+            <ul id="liste"></ul>
+            <div id="empty" class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Aucune tâche à afficher</h3>
+                <p>Chargez des tâches ou ajoutez-en une nouvelle</p>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="total-tasks">0</div>
+                <div>Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="completed-tasks">0</div>
+                <div>Terminées</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="pending-tasks">0</div>
+                <div>En attente</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="add-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Ajouter une nouvelle tâche</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="task-title">Titre de la tâche</label>
+                    <input type="text" id="task-title" placeholder="Entrez le titre de la tâche">
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description (optionnelle)</label>
+                    <textarea id="task-description" placeholder="Entrez une description de la tâche"></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="task-completed">
+                    <label for="task-completed">Marquer comme terminée</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-add">Annuler</button>
+                <button class="btn-primary" id="save-task">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Modifier la tâche</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-task-title">Titre de la tâche</label>
+                    <input type="text" id="edit-task-title" placeholder="Entrez le titre de la tâche">
+                </div>
+                <div class="form-group">
+                    <label for="edit-task-description">Description (optionnelle)</label>
+                    <textarea id="edit-task-description" placeholder="Entrez une description de la tâche"></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="edit-task-completed">
+                    <label for="edit-task-completed">Marquer comme terminée</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-edit">Annuler</button>
+                <button class="btn-primary" id="update-task">Mettre à jour</button>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
